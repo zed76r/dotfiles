@@ -44,7 +44,10 @@ generate_completion _flux flux completion zsh || (( failures++ ))
 generate_completion _helm helm completion zsh || (( failures++ ))
 generate_completion _mise mise completion zsh || (( failures++ ))
 generate_completion _pnpm pnpm completion zsh || (( failures++ ))
-generate_completion _codex codex completion zsh || (( failures++ ))
+# Direct bootstrap/refresh still generates Codex completion on a fresh install.
+if [[ ${DOTFILES_CODEX_UPDATED:-1} == 1 ]]; then
+  generate_completion _codex codex completion zsh || (( failures++ ))
+fi
 generate_completion _openspec openspec completion generate zsh || (( failures++ ))
 
 (( failures == 0 )) || {
